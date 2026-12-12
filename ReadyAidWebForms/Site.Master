@@ -1,0 +1,42 @@
+﻿<%@ Master
+    Language="C#"
+    AutoEventWireup="true"
+    CodeBehind="Site.Master.cs"
+    Inherits="ReadyAidWebForms.SiteMaster"
+%>
+<!DOCTYPE html>
+<html lang="en">
+    <head runat="server">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title id="PageTitle" runat="server">ReadyAid</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="~/Content/site.css" runat="server" />
+    </head>
+    <body><a class="skip" href="#main">Skip to content</a>
+        <form id="SiteForm" runat="server">
+            <header class="site-header"><a class="brand" runat="server" href="~/Default.aspx"><span class="brand-mark" aria-hidden="true">+</span>ReadyAid</a>
+                <nav aria-label="Main">
+<a runat="server" href="~/Default.aspx">Home</a><a runat="server" href="~/Lessons/Index.aspx">Lessons</a>
+                    <asp:PlaceHolder ID="MemberNav" runat="server"><a runat="server" href="~/Quiz/Index.aspx">Quizzes</a><a runat="server" href="~/Progress/Index.aspx">My progress</a>
+                        <asp:PlaceHolder ID="AdminNav" runat="server"><a runat="server" href="~/Admin/Users.aspx">Users</a><a runat="server" href="~/Admin/Topics.aspx">Topics</a><a runat="server" href="~/Admin/Lessons.aspx">Manage lessons</a><a runat="server" href="~/Admin/Quizzes.aspx">Manage quizzes</a>
+                        </asp:PlaceHolder>
+<asp:LinkButton ID="SignOut" runat="server" CssClass="link-button" OnClick="SignOut_Click">Sign out</asp:LinkButton>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="GuestNav" runat="server"><a runat="server" href="~/Account/Login.aspx">Sign in</a><a runat="server" class="btn btn-small" href="~/Account/Register.aspx">Create account</a>
+                    </asp:PlaceHolder>
+                </nav>
+            </header>
+            <main class="container" id="main">
+                <asp:Literal ID="Notice" runat="server"/>
+                <asp:ContentPlaceHolder ID="MainContent" runat="server"/>
+            </main>
+            <footer class="site-footer"><p><strong>ReadyAid is for learning only.</strong> It does not diagnose conditions or replace a medical professional. In an emergency, call your local emergency number right away (999 in Malaysia).</p>
+            </footer>
+        </form>
+    </body>
+</html>
