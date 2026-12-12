@@ -1,0 +1,12 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+packages/
+*.user
+*.suo
+*.mdf
+*.ldf
+*.bak
+*.zip
+*.local.config
+.env
